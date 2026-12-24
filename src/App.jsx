@@ -9,10 +9,15 @@ function App() {
     setNotice('This sign-in form is a preview and is not connected to an account.')
   }
 
+  function handlePreviewLink(event, destination) {
+    event.preventDefault()
+    setNotice(`${destination} is not available in this preview.`)
+  }
+
   return (
     <main className="login-page">
       <section className="story-panel" aria-label="Marketlane shopping">
-        <a className="brand brand-light" href="#home" aria-label="Marketlane home">
+        <a className="brand brand-light" href="#home" aria-label="Marketlane home" onClick={(event) => handlePreviewLink(event, 'Marketlane home')}>
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none">
               <path d="M5 11.5 8 26h16l3-14.5M4 11.5h24L24 6H8l-4 5.5Z" />
@@ -40,7 +45,7 @@ function App() {
       </section>
 
       <section className="form-panel" aria-labelledby="welcome-heading">
-        <a className="brand brand-mobile" href="#home" aria-label="Marketlane home">
+        <a className="brand brand-mobile" href="#home" aria-label="Marketlane home" onClick={(event) => handlePreviewLink(event, 'Marketlane home')}>
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none">
               <path d="M5 11.5 8 26h16l3-14.5M4 11.5h24L24 6H8l-4 5.5Z" />
@@ -73,7 +78,7 @@ function App() {
             <div className="field">
               <div className="label-row">
                 <label htmlFor="password">Password</label>
-                <a className="text-link" href="#forgot-password">Forgot password?</a>
+                <a className="text-link" href="#forgot-password" onClick={(event) => handlePreviewLink(event, 'Password recovery')}>Forgot password?</a>
               </div>
               <input
                 id="password"
@@ -98,13 +103,13 @@ function App() {
             <p className="form-notice" role="status" aria-live="polite">{notice}</p>
           </form>
 
-          <p className="join-note">New to Marketlane? <a className="text-link" href="#create-account">Create an account</a></p>
+          <p className="join-note">New to Marketlane? <a className="text-link" href="#create-account" onClick={(event) => handlePreviewLink(event, 'Account creation')}>Create an account</a></p>
         </div>
 
         <footer className="form-footer">
           <span>© 2025 Marketlane</span>
-          <a href="#privacy">Privacy</a>
-          <a href="#help">Help</a>
+          <a href="#privacy" onClick={(event) => handlePreviewLink(event, 'Privacy information')}>Privacy</a>
+          <a href="#help" onClick={(event) => handlePreviewLink(event, 'Help')}>Help</a>
         </footer>
       </section>
     </main>
