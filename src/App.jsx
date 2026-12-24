@@ -1,121 +1,113 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [notice, setNotice] = useState('')
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    setNotice('This sign-in form is a preview and is not connected to an account.')
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <main className="login-page">
+      <section className="story-panel" aria-label="Marketlane shopping">
+        <a className="brand brand-light" href="#home" aria-label="Marketlane home">
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 11.5 8 26h16l3-14.5M4 11.5h24L24 6H8l-4 5.5Z" />
+              <path d="M12 16v6m8-6v6" />
+            </svg>
+          </span>
+          <span>marketlane</span>
+        </a>
+
+        <div className="story-copy">
+          <p className="eyebrow">A little joy, delivered</p>
+          <h1>Good finds.<br />Great feelings.</h1>
+          <p className="story-description">
+            Your everyday favorites and your next favorite thing, all in one place.
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+
+        <div className="story-footer">
+          <span className="decorative-spark" aria-hidden="true">✳</span>
+          <p>Thoughtful picks for the way you live.</p>
+        </div>
+        <span className="sunburst" aria-hidden="true">✳</span>
+        <span className="orbit orbit-one" aria-hidden="true" />
+        <span className="orbit orbit-two" aria-hidden="true" />
       </section>
 
-      <div className="ticks"></div>
+      <section className="form-panel" aria-labelledby="welcome-heading">
+        <a className="brand brand-mobile" href="#home" aria-label="Marketlane home">
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 11.5 8 26h16l3-14.5M4 11.5h24L24 6H8l-4 5.5Z" />
+              <path d="M12 16v6m8-6v6" />
+            </svg>
+          </span>
+          <span>marketlane</span>
+        </a>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="form-wrap">
+          <div className="form-heading">
+            <p className="eyebrow">Welcome back</p>
+            <h2 id="welcome-heading">Sign in to your account</h2>
+            <p className="intro">Pick up right where you left off.</p>
+          </div>
+
+          <form className="login-form" onSubmit={handleSubmit}>
+            <div className="field">
+              <label htmlFor="email">Email address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div className="field">
+              <div className="label-row">
+                <label htmlFor="password">Password</label>
+                <a className="text-link" href="#forgot-password">Forgot password?</a>
+              </div>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <label className="remember-option">
+              <input type="checkbox" name="remember" />
+              <span className="custom-checkbox" aria-hidden="true" />
+              <span>Remember me</span>
+            </label>
+
+            <button className="sign-in-button" type="submit">
+              Sign in
+              <span aria-hidden="true">→</span>
+            </button>
+            <p className="form-notice" role="status" aria-live="polite">{notice}</p>
+          </form>
+
+          <p className="join-note">New to Marketlane? <a className="text-link" href="#create-account">Create an account</a></p>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
+
+        <footer className="form-footer">
+          <span>© 2025 Marketlane</span>
+          <a href="#privacy">Privacy</a>
+          <a href="#help">Help</a>
+        </footer>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
