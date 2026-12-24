@@ -427,6 +427,10 @@
     padding-inline: 19px;
   }
 
+  .form-wrap {
+    transform: translateX(56px);
+  }
+
   .form-heading h2 {
     font-size: 27px;
   }
